@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081725">
+  <meta name="description" content="AEZ HI TECH helps founders and businesses establish, grow and transform in the UAE.">
+  <title>AEZ HI TECH | Build What's Next in the UAE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #081725;
+      --ink-soft: #0c2032;
+      --panel: rgba(15, 37, 55, .78);
+      --gold: #e7bd62;
+      --gold-light: #f6dda0;
+      --blue: #79b9d1;
+      --white: #f4f4ef;
+      --muted: #a7b3bd;
+      --line: rgba(255, 255, 255, .12);
+      --max: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 82% 12%, rgba(52, 118, 148, .18), transparent 34rem),
+        radial-gradient(ellipse at 9% 58%, rgba(180, 138, 51, .08), transparent 30rem);
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 25px; height: 1px; background: var(--gold); content: ""; }
+    .gold { color: var(--gold-light); }
+    .section { padding: 112px 0; }
+    .section-heading { max-width: 690px; margin-bottom: 48px; }
+    .section-heading h2 {
+      margin: 14px 0;
+      font: 700 clamp(2.1rem, 4vw, 3.45rem)/1.12 Manrope, sans-serif;
+      letter-spacing: -.045em;
+    }
+    .section-heading p { max-width: 590px; margin: 0; color: var(--muted); font-size: 1.05rem; }
+
+    .progress { position: fixed; inset: 0 auto auto 0; z-index: 20; width: 0; height: 3px; background: linear-gradient(90deg, var(--gold), var(--blue)); }
+    .header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 15;
+      border-bottom: 1px solid transparent;
+      transition: background .25s ease, border-color .25s ease;
+    }
+    .header.scrolled { border-color: var(--line); background: rgba(8, 23, 37, .88); backdrop-filter: blur(18px); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      border: 1px solid rgba(231, 189, 98, .55);
+      border-radius: 12px 4px 12px 4px;
+      color: var(--gold-light);
+      font: 800 1rem Manrope, sans-serif;
+      letter-spacing: -.09em;
+      transform: rotate(-4deg);
+    }
+    .brand-name { font: 800 .98rem Manrope, sans-serif; letter-spacing: .11em; }
+    .brand-name small { display: block; margin-top: 1px; color: var(--muted); font: 600 .55rem "DM Sans", sans-serif; letter-spacing: .24em; }
+    .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: #d3d9dc; font-size: .89rem; text-decoration: none; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-cta { padding: 10px 17px; border: 1px solid rgba(231, 189, 98, .48); border-radius: 4px; color: var(--gold-light) !important; }
+    .menu-toggle { display: none; border: 0; background: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+    .hero {
+      position: relative;
+      display: flex;
+      min-height: 760px;
+      min-height: min(900px, 100svh);
+      align-items: center;
+      overflow: hidden;
+      padding: 140px 0 100px;
+      background:
+        linear-gradient(90deg, rgba(5, 17, 28, .96) 1%, rgba(5, 17, 28, .78) 48%, rgba(5, 17, 28, .2) 100%),
+        linear-gradient(0deg, var(--ink) 0%, transparent 28%),
+        url("https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2200&q=85") center 48% / cover;
+    }
+    .hero::after {
+      position: absolute;
+      right: -170px;
+      bottom: 4%;
+      width: 540px;
+      height: 540px;
+      border: 1px solid rgba(231, 189, 98, .16);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(231, 189, 98, .025), 0 0 0 110px rgba(231, 189, 98, .02);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; width: min(740px, 70%); }
+    .hero h1 {
+      margin: 22px 0;
+      font: 700 clamp(3.2rem, 7vw, 6.35rem)/1.03 Manrope, sans-serif;
+      letter-spacing: -.065em;
+    }
+    .hero h1 span { color: var(--gold-light); }
+    .hero-copy { max-width: 580px; color: #c1cbd0; font-size: clamp(1.02rem, 1.5vw, 1.18rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .button {
+      display: inline-flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: .91rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: linear-gradient(115deg, #f1d28d, #d5a944); color: #102130; box-shadow: 0 10px 35px rgba(214, 169, 68, .18); }
+    .button-outline { border-color: rgba(255, 255, 255, .27); color: var(--white); }
+    .button-outline:hover { border-color: var(--gold); }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 48px; color: #b6c1c7; font-size: .83rem; }
+    .hero-note::before { width: 35px; height: 1px; background: var(--gold); content: ""; }
+    .hero-side {
+      position: absolute;
+      right: max(24px, calc((100vw - var(--max)) / 2));
+      bottom: 17%;
+      z-index: 2;
+      width: 230px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, .17);
+      background: rgba(8, 23, 37, .55);
+      backdrop-filter: blur(12px);
+    }
+    .hero-side strong { display: block; color: var(--gold-light); font: 700 .88rem Manrope, sans-serif; }
+    .hero-side span { display: block; margin-top: 5px; color: #d1d8da; font-size: .79rem; }
+
+    .trust-row { border-block: 1px solid var(--line); background: rgba(255, 255, 255, .018); }
+    .trust-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 25px; }
+    .trust-label { color: var(--muted); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
+    .trust-item { display: flex; align-items: center; gap: 10px; color: #d9e0e1; font-size: .87rem; }
+    .trust-item span { color: var(--gold); font-size: 1rem; }
+
+    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; align-items: start; }
+    .intro-aside { position: sticky; top: 130px; }
+    .intro-aside h2 { margin: 16px 0; font: 700 clamp(2.3rem, 4.5vw, 4rem)/1.1 Manrope, sans-serif; letter-spacing: -.05em; }
+    .intro-copy { color: var(--muted); font-size: 1.05rem; }
+    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
+    .value { padding: 18px; border-left: 1px solid rgba(231, 189, 98, .45); background: rgba(255, 255, 255, .025); }
+    .value strong { display: block; margin-bottom: 3px; color: var(--white); font: 700 .95rem Manrope, sans-serif; }
+    .value span { color: var(--muted); font-size: .78rem; }
+    .intro-panel {
+      position: relative;
+      min-height: 400px;
+      padding: 36px;
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(24, 53, 72, .82), rgba(11, 28, 44, .75));
+    }
+    .intro-panel::before { position: absolute; top: 0; right: 0; width: 100px; height: 100px; border-top: 1px solid var(--gold); border-right: 1px solid var(--gold); content: ""; }
+    .panel-number { color: var(--gold); font: 700 .75rem Manrope, sans-serif; letter-spacing: .16em; }
+    .intro-panel h3 { max-width: 390px; margin: 70px 0 14px; font: 600 clamp(1.55rem, 3vw, 2.2rem)/1.25 Manrope, sans-serif; letter-spacing: -.035em; }
+    .intro-panel p { max-width: 460px; margin: 0; color: var(--muted); }
+    .panel-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); color: #c9d2d5; font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; }
+    .panel-foot span:last-child { color: var(--gold-light); }
+
+    .services { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .018), transparent); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .service-card {
+      position: relative;
+      min-height: 275px;
+      padding: 27px 24px;
+      border: 1px solid var(--line);
+      background: rgba(12, 32, 50, .64);
+      transition: transform .25s ease, border-color .25s ease, background .25s ease;
+    }
+    .service-card:hover { transform: translateY(-5px); border-color: rgba(231, 189, 98, .48); background: rgba(18, 43, 61, .85); }
+    .service-icon { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid rgba(231, 189, 98, .35); color: var(--gold-light); font-size: 1.1rem; }
+    .service-index { position: absolute; top: 29px; right: 23px; color: #6f7e87; font: 600 .72rem Manrope, sans-serif; }
+    .service-card h3 { margin: 35px 0 10px; font: 700 1.08rem Manrope, sans-serif; }
+    .service-card p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .service-link { display: inline-block; margin-top: 20px; color: var(--gold-light); font-size: .78rem; text-decoration: none; }
+    .service-directory { margin-top: 72px; padding-top: 42px; border-top: 1px solid var(--line); }
+    .directory-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 25px; }
+    .directory-head h3 { margin: 9px 0 5px; font: 700 clamp(1.5rem, 3vw, 2.15rem)/1.2 Manrope, sans-serif; letter-spacing: -.035em; }
+    .directory-head p { max-width: 520px; margin: 0; color: var(--muted); font-size: .9rem; }
+    .service-search { display: flex; max-width: 450px; align-items: center; gap: 10px; padding: 0 14px; border: 1px solid var(--line); background: rgba(3, 14, 23, .42); }
+    .service-search span { color: var(--gold); }
+    .service-search input { width: 100%; min-height: 48px; border: 0; outline: 0; background: transparent; color: var(--white); }
+    .service-search input::placeholder { color: #84939c; }
+    .directory-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .directory-filter { padding: 8px 12px; border: 1px solid var(--line); background: transparent; color: #c5ced1; font-size: .76rem; cursor: pointer; }
+    .directory-filter:hover, .directory-filter.active { border-color: rgba(231, 189, 98, .58); background: rgba(231, 189, 98, .09); color: var(--gold-light); }
+    .directory-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .directory-group { padding: 22px; border: 1px solid var(--line); background: rgba(12, 32, 50, .48); }
+    .directory-group[hidden], .catalog-service[hidden] { display: none; }
+    .directory-group h4 { margin: 0 0 6px; color: var(--white); font: 700 1rem Manrope, sans-serif; }
+    .directory-group p { min-height: 2.6em; margin: 0 0 16px; color: var(--muted); font-size: .8rem; }
+    .directory-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .catalog-service { padding: 7px 10px; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .025); color: #d3dcde; font-size: .76rem; text-align: left; cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+    .catalog-service:hover { border-color: rgba(231, 189, 98, .45); color: var(--gold-light); }
+    .directory-empty { display: none; margin: 20px 0; color: var(--muted); font-size: .9rem; }
+    .directory-empty.visible { display: block; }
+    .directory-note { margin: 18px 0 0; color: #95a4ac; font-size: .76rem; }
+
+    .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .approach-visual {
+      position: relative;
+      min-height: 425px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(0deg, rgba(8, 23, 37, .82), rgba(8, 23, 37, .12)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80") center / cover;
+    }
+    .visual-caption { position: absolute; right: 22px; bottom: 20px; left: 22px; display: flex; justify-content: space-between; color: #e5e9e9; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+    .steps { display: grid; gap: 0; margin-top: 30px; }
+    .step { display: grid; grid-template-columns: 45px 1fr; gap: 18px; padding: 19px 0; border-top: 1px solid var(--line); }
+    .step-num { color: var(--gold); font: 700 .8rem Manrope, sans-serif; }
+    .step h3 { margin: 0 0 5px; font: 700 .98rem Manrope, sans-serif; }
+    .step p { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .ceo {
+      position: relative;
+      overflow: hidden;
+      padding: 94px 0;
+      background:
+        linear-gradient(90deg, rgba(5, 16, 26, .92), rgba(5, 16, 26, .78)),
+        url("https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1900&q=80") center 52% / cover;
+    }
+    .ceo blockquote { max-width: 830px; margin: 23px 0 28px; font: 500 clamp(1.45rem, 3.2vw, 2.55rem)/1.42 Manrope, sans-serif; letter-spacing: -.03em; }
+    .ceo-byline { color: var(--gold-light); font-size: .85rem; }
+    .ceo-byline span { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; }
+
+    .contact { padding-bottom: 90px; }
+    .contact-box { display: grid; grid-template-columns: .85fr 1.15fr; border: 1px solid var(--line); background: linear-gradient(130deg, rgba(19, 44, 62, .92), rgba(9, 25, 39, .92)); }
+    .contact-info { padding: 44px; border-right: 1px solid var(--line); }
+    .contact-info h2 { margin: 15px 0; font: 700 clamp(2rem, 4vw, 3.2rem)/1.12 Manrope, sans-serif; letter-spacing: -.05em; }
+    .contact-info p { color: var(--muted); }
+    .contact-prompt { margin-top: 45px; padding-top: 20px; border-top: 1px solid var(--line); color: #d6dcdd; font-size: .9rem; }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 44px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #d6dcdd; font-size: .79rem; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, .15);
+      border-radius: 3px;
+      outline: none;
+      background: rgba(3, 14, 23, .42);
+      color: var(--white);
+      padding: 12px 13px;
+      transition: border-color .2s ease;
+    }
+    .field select option { background: var(--ink); }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+    .field textarea { min-height: 115px; resize: vertical; }
+    .form-note { grid-column: 1 / -1; margin: -4px 0 0; color: #95a4ac; font-size: .72rem; }
+    .contact-form .button { justify-self: start; border: 0; cursor: pointer; }
+    .form-status { grid-column: 1 / -1; min-height: 1.3em; margin: 0; color: var(--gold-light); font-size: .82rem; }
+
+    .footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; color: var(--muted); font-size: .77rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { text-decoration: none; }
+    .footer-links a:hover { color: var(--gold-light); }
+
+    .assistant-toggle {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border: 1px solid rgba(231, 189, 98, .55);
+      border-radius: 3px;
+      background: rgba(8, 23, 37, .94);
+      color: var(--gold-light);
+      font-size: .82rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .28);
+    }
+    .assistant-toggle span { display: grid; width: 23px; height: 23px; place-items: center; border-radius: 50%; background: rgba(231, 189, 98, .16); }
+    .assistant {
+      position: fixed;
+      right: 24px;
+      bottom: 82px;
+      z-index: 12;
+      display: none;
+      width: min(340px, calc(100vw - 32px));
+      overflow: hidden;
+      border: 1px solid rgba(231, 189, 98, .4);
+      background: #0b1d2c;
+      box-shadow: 0 16px 50px rgba(0, 0, 0, .4);
+    }
+    .assistant.open { display: block; }
+    .assistant-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: #132d40; color: var(--gold-light); font-weight: 700; font-size: .86rem; }
+    .assistant-head button { border: 0; background: none; color: white; font-size: 1.2rem; cursor: pointer; }
+    .assistant-body { max-height: 240px; overflow-y: auto; padding: 16px; color: #d1d9dc; font-size: .83rem; }
+    .assistant-body p { margin: 0 0 12px; }
+    .assistant-entry { display: flex; border-top: 1px solid var(--line); }
+    .assistant-entry input { min-width: 0; flex: 1; border: 0; outline: 0; background: transparent; color: white; padding: 12px; font-size: .82rem; }
+    .assistant-entry button { border: 0; background: none; color: var(--gold-light); padding: 0 14px; font-weight: 700; cursor: pointer; }
+    .faq-list { max-width: 900px; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; padding: 21px 42px 21px 0; color: #eef0ed; font: 600 1rem Manrope, sans-serif; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { position: absolute; top: 17px; right: 4px; color: var(--gold); content: "+"; font: 400 1.5rem "DM Sans", sans-serif; }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p { max-width: 760px; margin: -3px 36px 22px 0; color: var(--muted); font-size: .93rem; }
+    .faq-item a { color: var(--gold-light); }
+    .honeypot { position: absolute; left: -5000px; width: 1px; height: 1px; overflow: hidden; }
+    .assistant-suggestions { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 8px; }
+    .assistant-suggestions button { padding: 7px 9px; border: 1px solid rgba(231, 189, 98, .36); border-radius: 3px; background: rgba(231, 189, 98, .06); color: var(--gold-light); font-size: .72rem; cursor: pointer; }
+    .assistant-suggestions button:hover { background: rgba(231, 189, 98, .15); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-links { gap: 20px; }
+      .hero-content { width: 78%; }
+      .hero-side { right: 24px; bottom: 8%; width: 190px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .directory-head { align-items: stretch; flex-direction: column; }
+      .service-search { max-width: none; }
+      .intro-grid, .approach-grid { gap: 42px; }
+      .contact-box { grid-template-columns: 1fr; }
+      .contact-info { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(100% - 36px, var(--max)); }
+      .section { padding: 78px 0; }
+      .nav { min-height: 70px; }
+      .menu-toggle { display: block; position: relative; z-index: 2; }
+      .nav-links {
+        position: fixed;
+        inset: 0 0 0 auto;
+        display: flex;
+        width: min(300px, 82vw);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 25px;
+        padding: 40px;
+        background: #091a28;
+        box-shadow: -20px 0 55px rgba(0, 0, 0, .3);
+        transform: translateX(105%);
+        transition: transform .25s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { font-size: 1.05rem; }
+      .hero { min-height: 770px; min-height: 92svh; padding-top: 130px; background-position: 58% center; }
+      .hero-content { width: 100%; }
+      .hero h1 { font-size: clamp(3.05rem, 14vw, 5rem); }
+      .hero-copy { max-width: 460px; }
+      .hero-side { position: relative; right: auto; bottom: auto; width: auto; max-width: 235px; margin-top: 40px; }
+      .hero::after { right: -390px; bottom: -90px; }
+      .trust-inner { flex-wrap: wrap; justify-content: flex-start; gap: 14px 24px; padding-block: 20px; }
+      .trust-label { width: 100%; }
+      .intro-grid, .approach-grid { grid-template-columns: 1fr; }
+      .intro-aside { position: static; }
+      .intro-panel { min-height: 340px; padding: 26px; }
+      .intro-panel h3 { margin-top: 52px; }
+      .service-grid { gap: 10px; }
+      .directory-grid { grid-template-columns: 1fr; }
+      .service-directory { margin-top: 55px; padding-top: 32px; }
+      .service-card { min-height: 260px; padding: 20px 17px; }
+      .service-card h3 { font-size: .98rem; }
+      .service-card p { font-size: .82rem; }
+      .approach-visual { min-height: 320px; }
+      .ceo { padding: 72px 0; background-position: 55% center; }
+      .contact-info, .contact-form { padding: 28px 22px; }
+      .contact-form { grid-template-columns: 1fr; }
+      .field.full, .form-note, .form-status { grid-column: auto; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .assistant-toggle { right: 14px; bottom: 14px; }
+      .assistant { right: 14px; bottom: 72px; }
+    }
+    @media (max-width: 390px) {
+      .service-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 225px; }
+      .values { grid-template-columns: 1fr; }
+      .actions .button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="header">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="AEZ HI TECH home">
+        <span class="brand-mark" aria-hidden="true">AEZ</span>
+        <span class="brand-name">AEZ HI TECH<small>UAE BUSINESS ADVISORY</small></span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">Who we are</a></li>
+        <li><a href="#services">What we do</a></li>
+        <li><a href="#approach">Our approach</a></li>
+        <li><a href="#faq">FAQs</a></li>
+        <li><a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap">
+        <div class="hero-content">
+          <span class="eyebrow">Your next chapter starts here</span>
+          <h1>Build what's next<br>in the <span>UAE.</span></h1>
+          <p class="hero-copy">From your first company licence to your next stage of growth, AEZ HI TECH brings business setup, corporate advisory and modern technology together.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#contact">Plan your UAE launch <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#services">Explore our services</a>
+          </div>
+          <div class="hero-note">Business clarity. Confident execution. Room to grow.</div>
+        </div>
+        <aside class="hero-side">
+          <strong>Local insight. Global ambition.</strong>
+          <span>A connected partner for founders and companies entering the UAE.</span>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-row" aria-label="Our focus">
+      <div class="trust-inner wrap">
+        <span class="trust-label">One partner for your next move</span>
+        <span class="trust-item"><span aria-hidden="true">✦</span> UAE market entry</span>
+        <span class="trust-item"><span aria-hidden="true">✦</span> Company setup</span>
+        <span class="trust-item"><span aria-hidden="true">✦</span> Business transformation</span>
+      </div>
+    </div>
+
+    <section class="section" id="about">
+      <div class="wrap intro-grid">
+        <div class="intro-aside reveal">
+          <span class="eyebrow">About AEZ</span>
+          <h2>Ambition deserves a <span class="gold">clear path.</span></h2>
+          <p class="intro-copy">Launching or expanding in a new market comes with big decisions. We bring the practical guidance, trusted support and forward-looking thinking to help you move with confidence.</p>
+          <div class="values">
+            <div class="value"><strong>Clarity</strong><span>Know the steps ahead</span></div>
+            <div class="value"><strong>Compliance</strong><span>Build on solid ground</span></div>
+            <div class="value"><strong>Innovation</strong><span>Work smarter as you grow</span></div>
+            <div class="value"><strong>Partnership</strong><span>Support beyond day one</span></div>
+          </div>
+        </div>
+        <div class="intro-panel reveal">
+          <span class="panel-number">AEZ / 01</span>
+          <h3>More than a setup service. A partner for your business journey.</h3>
+          <p>We connect the essentials of doing business in the UAE with strategy and technology that can help your organisation evolve.</p>
+          <div class="panel-foot"><span>Set up · Advise · Transform</span><span>Made for what's next ↗</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">What we do</span>
+          <h2>Everything to move your business <span class="gold">forward.</span></h2>
+          <p>Explore business establishment, visas, corporate support, financial and tax coordination, and digital services for your next stage.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card reveal">
+            <span class="service-icon" aria-hidden="true">⌂</span><span class="service-index">01</span>
+            <h3>Business setup</h3>
+            <p>Navigate company formation, licensing and the practical steps to establish your presence in the UAE.</p>
+            <a class="service-link" href="#contact">Discuss your setup ↗</a>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon" aria-hidden="true">◎</span><span class="service-index">02</span>
+            <h3>Visa &amp; immigration</h3>
+            <p>Get guidance on visa pathways and application coordination for founders, teams and families.</p>
+            <a class="service-link" href="#contact">Talk through options ↗</a>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon" aria-hidden="true">↗</span><span class="service-index">03</span>
+            <h3>Corporate advisory</h3>
+            <p>Make informed decisions with business planning, operational guidance and growth strategy.</p>
+            <a class="service-link" href="#contact">Explore advisory ↗</a>
+          </article>
+          <article class="service-card reveal">
+            <span class="service-icon" aria-hidden="true">✳</span><span class="service-index">04</span>
+            <h3>AI &amp; digital transformation</h3>
+            <p>Find practical ways to streamline operations, adopt automation and build for scale.</p>
+            <a class="service-link" href="#contact">Find your opportunity ↗</a>
+          </article>
+        </div>
+        <div class="service-directory" aria-labelledby="directory-title">
+          <div class="directory-head">
+            <div>
+              <span class="eyebrow">Service directory</span>
+              <h3 id="directory-title">Find support for your next step.</h3>
+              <p>Search AEZ’s service areas or choose a service to add it to your enquiry.</p>
+            </div>
+            <label class="service-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="service-search" type="search" placeholder="Search setup, visa, tax, banking..." aria-label="Search services">
+            </label>
+          </div>
+          <div class="directory-filters" role="group" aria-label="Filter services">
+            <button type="button" class="directory-filter active" data-filter="all" aria-pressed="true">All services</button>
+            <button type="button" class="directory-filter" data-filter="company-setup" aria-pressed="false">Company setup</button>
+            <button type="button" class="directory-filter" data-filter="visa-immigration" aria-pressed="false">Visas</button>
+            <button type="button" class="directory-filter" data-filter="pro-government" aria-pressed="false">PRO &amp; government</button>
+            <button type="button" class="directory-filter" data-filter="finance-tax" aria-pressed="false">Tax, finance &amp; banking</button>
+            <button type="button" class="directory-filter" data-filter="legal-trade" aria-pressed="false">Legal, trade &amp; compliance</button>
+            <button type="button" class="directory-filter" data-filter="technology" aria-pressed="false">Digital &amp; IT</button>
+          </div>
+          <div class="directory-grid" id="directory-grid">
+            <article class="directory-group" data-category="company-setup">
+              <h4>Company formation &amp; licensing</h4>
+              <p>Explore establishment routes, structures and licensing support.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="company-setup">Free-zone company setup</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Free-zone comparison &amp; setup route guidance</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Mainland company setup</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Mainland setup across UAE emirates</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Offshore &amp; holding companies</button>
+                <button class="catalog-service" type="button" data-category="company-setup">LLC, sole establishment &amp; civil company</button>
+                <button class="catalog-service" type="button" data-category="company-setup">FZE &amp; FZCO structures</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Branch &amp; representative offices</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Commercial, professional &amp; industrial licences</button>
+                <button class="catalog-service" type="button" data-category="company-setup">E-commerce &amp; tourism licences</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Restaurant &amp; food-service licences</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Trade name reservation &amp; licence renewal</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Freelance permits &amp; virtual offices</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Business activity &amp; licence requirement checks</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Business plans &amp; feasibility studies</button>
+                <button class="catalog-service" type="button" data-category="company-setup">Company changes &amp; liquidation</button>
+              </div>
+            </article>
+            <article class="directory-group" data-category="visa-immigration">
+              <h4>Visas &amp; immigration</h4>
+              <p>Explore visa types and related application coordination.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="visa-immigration">Residence &amp; employment visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Investor &amp; partner visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Family &amp; dependent visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Golden Visa: investor, property &amp; talent</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Green Visa</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Freelance &amp; remote-work visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Retirement &amp; student visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Domestic worker visas</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Visa renewal &amp; status-change support</button>
+                <button class="catalog-service" type="button" data-category="visa-immigration">Medical fitness &amp; Emirates ID coordination</button>
+              </div>
+            </article>
+            <article class="directory-group" data-category="pro-government">
+              <h4>PRO &amp; government services</h4>
+              <p>Administrative assistance and coordination with relevant authorities.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="pro-government">PRO &amp; government liaison</button>
+                <button class="catalog-service" type="button" data-category="pro-government">Document clearing &amp; typing coordination</button>
+                <button class="catalog-service" type="button" data-category="pro-government">Government approvals coordination</button>
+                <button class="catalog-service" type="button" data-category="pro-government">Document attestation</button>
+                <button class="catalog-service" type="button" data-category="pro-government">MOHRE &amp; labour-services coordination</button>
+                <button class="catalog-service" type="button" data-category="pro-government">Emirates ID &amp; medical appointment guidance</button>
+              </div>
+            </article>
+            <article class="directory-group" data-category="finance-tax">
+              <h4>Tax, accounting &amp; banking</h4>
+              <p>Operational finance, tax registration and banking preparation support.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="finance-tax">VAT registration &amp; return filing</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Corporate tax registration &amp; support</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Accounting &amp; bookkeeping</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Audit support &amp; financial statements</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Payroll &amp; WPS coordination</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Tax residency certificate guidance</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Business bank account assistance</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Banking documents &amp; compliance preparation</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">Bank guarantee assistance</button>
+                <button class="catalog-service" type="button" data-category="finance-tax">International banking introductions</button>
+              </div>
+            </article>
+            <article class="directory-group" data-category="legal-trade">
+              <h4>Legal, trade &amp; compliance support</h4>
+              <p>Guidance and coordination for documentation, trade and business obligations.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="legal-trade">Import/export code &amp; customs coordination</button>
+                <button class="catalog-service" type="button" data-category="legal-trade">Business compliance support</button>
+                <button class="catalog-service" type="button" data-category="legal-trade">Contract drafting &amp; review coordination</button>
+                <button class="catalog-service" type="button" data-category="legal-trade">Intellectual property &amp; trademark coordination</button>
+                <button class="catalog-service" type="button" data-category="legal-trade">Legal consultancy referrals &amp; document coordination</button>
+                <button class="catalog-service" type="button" data-category="legal-trade">Local sponsor &amp; agent service guidance</button>
+              </div>
+            </article>
+            <article class="directory-group" data-category="technology">
+              <h4>Digital, website &amp; IT services</h4>
+              <p>Digital foundations and process improvements for growing organisations.</p>
+              <div class="directory-items">
+                <button class="catalog-service" type="button" data-category="technology">Website design &amp; development</button>
+                <button class="catalog-service" type="button" data-category="technology">IT setup &amp; business technology</button>
+                <button class="catalog-service" type="button" data-category="technology">AI &amp; workflow automation</button>
+                <button class="catalog-service" type="button" data-category="technology">Digital transformation &amp; operations</button>
+              </div>
+            </article>
+          </div>
+          <p class="directory-empty" id="directory-empty" role="status">No services match that search. Try another term or choose “All services.”</p>
+          <p class="directory-note">Service availability and scope depend on AEZ’s current capabilities, your case and the relevant authorities. Request a consultation for current details; no pricing or approvals are implied here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach">
+      <div class="wrap approach-grid">
+        <div class="approach-visual reveal" role="img" aria-label="Modern city architecture representing business growth">
+          <div class="visual-caption"><span>UAE / Worldwide</span><span>Built for possibility</span></div>
+        </div>
+        <div class="reveal">
+          <span class="eyebrow">A considered approach</span>
+          <div class="section-heading" style="margin: 14px 0 0">
+            <h2>From first conversation to <span class="gold">what's next.</span></h2>
+            <p>Every business is different. We start by understanding your goals, then help you focus on the right next steps.</p>
+          </div>
+          <div class="steps">
+            <div class="step"><span class="step-num">01</span><div><h3>Understand your goals</h3><p>We learn about your business, plans and priorities.</p></div></div>
+            <div class="step"><span class="step-num">02</span><div><h3>Map a clear route</h3><p>We identify relevant services, requirements and a practical plan.</p></div></div>
+            <div class="step"><span class="step-num">03</span><div><h3>Move forward together</h3><p>We support your next steps and look for ways to keep building momentum.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="wrap">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Good to know</span>
+          <h2>Questions founders <span class="gold">often ask.</span></h2>
+          <p>Every business situation is different. These answers are a starting point; AEZ can help you understand the right next step for your plans.</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item reveal">
+            <summary>How do I start a business in the UAE?</summary>
+            <p>Start with your business activity, target market and preferred location. Company type, licensing and approvals depend on those details. <a href="#contact">Tell us about your plans</a> and we can discuss a suitable route.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What services can AEZ help with?</summary>
+            <p>AEZ can discuss company setup, visa and immigration coordination, corporate advisory, and AI or digital transformation. Choose the closest service in the enquiry form and we’ll take it from there.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>What documents will I need?</summary>
+            <p>Requirements vary by activity, company structure, authority and application. We’ll confirm a current, relevant checklist after understanding your situation rather than give you a one-size-fits-all list.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How long does company setup take?</summary>
+            <p>There isn’t one timeline for every application. It can depend on the chosen route, approvals and how quickly documents are ready. AEZ can help clarify likely steps for your case.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How much does it cost to set up a business?</summary>
+            <p>Costs depend on the activity, location, licence, visa needs and other requirements. Share your plans with AEZ for a tailored discussion; this page doesn’t quote or guarantee a fee.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can AEZ help with UAE visas?</summary>
+            <p>AEZ can discuss visa pathways and application coordination. Eligibility and approvals depend on the relevant authorities and your circumstances, so we’ll need to understand your case.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Can you help automate or modernise my business?</summary>
+            <p>Yes. AEZ can discuss business processes, AI automation and digital transformation opportunities, then explore options that fit your goals and operations.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>How do I book a consultation?</summary>
+            <p>Send an enquiry using the form below and select the service you’re interested in. Once the site is live on Netlify and notifications are configured, AEZ can follow up using the email address you provide.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="ceo">
+      <div class="wrap reveal">
+        <span class="eyebrow">A message from our CEO</span>
+        <blockquote>“Our mission is to empower entrepreneurs and corporations to thrive in the UAE and beyond—grounded in trust, compliance and excellence.”</blockquote>
+        <div class="ceo-byline">AEZ HI TECH<span>Leadership team</span></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-box reveal">
+        <div class="contact-info">
+          <span class="eyebrow">Start a conversation</span>
+          <h2>Let's make your next move <span class="gold">count.</span></h2>
+          <p>Tell us what you have in mind. We'll help you work out a sensible place to start.</p>
+          <div class="contact-prompt">Business setup · Visas · Advisory · Technology</div>
+        </div>
+        <form class="contact-form" name="aez-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="aez-enquiry">
+          <p class="honeypot"><label>Leave this field empty: <input name="bot-field"></label></p>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required placeholder="Name"></div>
+          <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
+          <div class="field full"><label for="interest">What can we help with?</label>
+            <select id="interest" name="interest" required>
+              <option value="" selected disabled>Choose a service</option>
+              <option value="company-setup">Company formation &amp; licensing</option>
+              <option value="visa-immigration">Visas &amp; immigration</option>
+              <option value="pro-government">PRO &amp; government services</option>
+              <option value="finance-tax">Tax, accounting &amp; banking</option>
+              <option value="legal-trade">Legal, trade &amp; compliance support</option>
+              <option value="technology">Digital, website &amp; IT services</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field full"><label for="message">A little about your plans</label><textarea id="message" name="message" placeholder="Share a few details..."></textarea></div>
+          <p class="form-note">After deploying to Netlify, enable form detection and add your Gmail under Forms → Form notifications. Your email address stays out of this page’s public code.</p>
+          <button class="button button-primary" type="submit">Send an enquiry <span aria-hidden="true">↗</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">AEZ</span>
+        <span class="brand-name">AEZ HI TECH<small>UAE BUSINESS ADVISORY</small></span>
+      </a>
+      <span>© <span id="year"></span> AEZ HI TECH. All rights reserved.</span>
+      <div class="footer-links"><a href="#services">Services</a><a href="#contact">Contact</a></div>
+    </div>
+  </footer>
+
+  <button class="assistant-toggle" aria-expanded="false" aria-controls="assistant"><span aria-hidden="true">✦</span> Ask AEZ</button>
+  <aside class="assistant" id="assistant" aria-label="AEZ FAQ assistant">
+    <div class="assistant-head"><span>AEZ Guide</span><button aria-label="Close assistant">×</button></div>
+    <div class="assistant-body" aria-live="polite">
+      <p>Hello! I can answer common questions about starting a business in the UAE, visas, costs, timelines and AEZ services. I’m a prewritten FAQ guide, not a live AI adviser.</p>
+      <div class="assistant-suggestions">
+        <button type="button" data-question="How do I start a business in the UAE?">How do I start?</button>
+        <button type="button" data-question="How much does it cost?">What does it cost?</button>
+        <button type="button" data-question="Can AEZ help with visas?">Visa help</button>
+        <button type="button" data-question="How do I book a consultation?">Book a consultation</button>
+      </div>
+    </div>
+    <form class="assistant-entry"><input aria-label="Ask AEZ a question" placeholder="What would you like to know?" required><button type="submit">Send</button></form>
+  </aside>
+
+  <script>
+    const header = document.querySelector(".header");
+    const progress = document.querySelector(".progress");
+    const nav = document.querySelector(".nav-links");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const assistant = document.querySelector(".assistant");
+    const assistantToggle = document.querySelector(".assistant-toggle");
+
+    function updateScroll() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0}%`;
+      header.classList.toggle("scrolled", window.scrollY > 24);
+    }
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    updateScroll();
+    document.querySelector("#year").textContent = new Date().getFullYear();
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+      menuToggle.textContent = isOpen ? "×" : "☰";
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open menu");
+      menuToggle.textContent = "☰";
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    const directorySearch = document.querySelector("#service-search");
+    const directoryGroups = [...document.querySelectorAll(".directory-group")];
+    const directoryFilters = [...document.querySelectorAll(".directory-filter")];
+    const directoryEmpty = document.querySelector("#directory-empty");
+    const serviceSelect = document.querySelector("#interest");
+    const enquiryMessage = document.querySelector("#message");
+    let activeCategory = "all";
+
+    function filterDirectory() {
+      const query = directorySearch.value.trim().toLowerCase();
+      let visibleCount = 0;
+      directoryGroups.forEach(group => {
+        const categoryMatches = activeCategory === "all" || group.dataset.category === activeCategory;
+        const items = [...group.querySelectorAll(".catalog-service")];
+        let groupHasMatches = false;
+        items.forEach(item => {
+          const matches = categoryMatches && item.textContent.toLowerCase().includes(query);
+          item.hidden = !matches;
+          groupHasMatches = groupHasMatches || matches;
+        });
+        group.hidden = !groupHasMatches;
+        if (groupHasMatches) visibleCount += 1;
+      });
+      directoryEmpty.classList.toggle("visible", visibleCount === 0);
+    }
+
+    directorySearch.addEventListener("input", filterDirectory);
+    directoryFilters.forEach(button => {
+      button.addEventListener("click", () => {
+        activeCategory = button.dataset.filter;
+        directoryFilters.forEach(filter => {
+          const selected = filter === button;
+          filter.classList.toggle("active", selected);
+          filter.setAttribute("aria-pressed", String(selected));
+        });
+        filterDirectory();
+      });
+    });
+
+    document.querySelectorAll(".catalog-service").forEach(button => {
+      button.addEventListener("click", () => {
+        serviceSelect.value = button.dataset.category;
+        const request = `I'm interested in: ${button.textContent.trim()}.`;
+        if (!enquiryMessage.value.trim()) enquiryMessage.value = request;
+        document.querySelector("#contact").scrollIntoView({ behavior: "smooth" });
+        document.querySelector("#name").focus({ preventScroll: true });
+      });
+    });
+
+    function toggleAssistant(open) {
+      assistant.classList.toggle("open", open);
+      assistantToggle.setAttribute("aria-expanded", String(open));
+    }
+    assistantToggle.addEventListener("click", () => toggleAssistant(!assistant.classList.contains("open")));
+    assistant.querySelector(".assistant-head button").addEventListener("click", () => toggleAssistant(false));
+    const assistantForm = assistant.querySelector("form");
+    const assistantInput = assistant.querySelector("input");
+    const assistantBody = assistant.querySelector(".assistant-body");
+    const faqAnswers = [
+      {
+        match: /business|company|setup|start|launch|licen[cs]e|free.?zone|mainland|offshore|branch|holding/,
+        answer: "The right UAE setup route depends on your activity, market and preferred location. AEZ can discuss company formation, licensing and related requirements. Use the enquiry form and choose Company formation & licensing."
+      },
+      {
+        match: /visa|immigration|residen/,
+        answer: "AEZ can discuss residence, employment, investor, family, Golden, Green, freelance and other visa pathways. Eligibility and approvals depend on your circumstances and relevant authorities. Choose Visas & immigration in the enquiry form."
+      },
+      {
+        match: /cost|price|fee|budget|how much/,
+        answer: "There isn’t one price for every business. Costs vary with activity, location, licence and visa needs. Share your plans in the enquiry form for a tailored discussion."
+      },
+      {
+        match: /vat|tax|account|bookkeep|audit|payroll|wps|bank|financial/,
+        answer: "AEZ can discuss accounting, bookkeeping, tax registration and filing coordination, payroll and banking support. Requirements depend on your business and the relevant provider or authority; choose Tax, accounting & banking in the enquiry form."
+      },
+      {
+        match: /pro service|government|mohre|labour|labor|attest|emirates id|medical fitness|document clear/,
+        answer: "AEZ can discuss PRO and government liaison, document coordination, attestation and related administrative support. Choose PRO & government services in the enquiry form."
+      },
+      {
+        match: /customs|import|export|contract|trademark|intellectual property|compliance|sponsor/,
+        answer: "AEZ can discuss trade, compliance and document-support needs, including customs coordination and intellectual-property or contract support. Choose Legal, trade & compliance support in the enquiry form."
+      },
+      {
+        match: /time|long|duration|when/,
+        answer: "Timelines depend on the setup route, approvals and document readiness, so there’s no single timeframe for every case. AEZ can discuss likely steps once it understands your plans."
+      },
+      {
+        match: /document|paper|requirement|need/,
+        answer: "Document requirements vary by activity, company structure, authority and application. AEZ can help confirm a current checklist for your situation."
+      },
+      {
+        match: /book|consultation|appointment|contact|enquir|message/,
+        answer: "Use the enquiry form below and select the service you’re interested in. After the site is deployed to Netlify and email notifications are configured, AEZ can follow up using your email."
+      },
+      {
+        match: /ai|automat|digital|technology|transform/,
+        answer: "AEZ can discuss website, IT, AI, automation and digital-transformation opportunities based on your business processes and goals. Choose Digital, website & IT services in the enquiry form."
+      },
+      {
+        match: /service|help|advis|consult/,
+        answer: "Explore the searchable Service directory for company setup, visas, PRO support, tax and banking coordination, legal/trade support, and digital services. Choose an item to add it to your enquiry."
+      }
+    ];
+
+    function answerQuestion(question) {
+      const match = faqAnswers.find(item => item.match.test(question));
+      return match
+        ? match.answer
+        : "I can help with common questions about UAE business setup, services, visas, documents, costs and timelines. For advice about your particular situation, send AEZ an enquiry using the form.";
+    }
+
+    assistantForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const question = assistantInput.value.trim();
+      if (!question) return;
+      const userLine = document.createElement("p");
+      userLine.textContent = `You: ${question}`;
+      const reply = document.createElement("p");
+      reply.textContent = answerQuestion(question);
+      assistantBody.append(userLine, reply);
+      assistantInput.value = "";
+      assistantBody.scrollTop = assistantBody.scrollHeight;
+    });
+
+    assistant.querySelectorAll("[data-question]").forEach(button => {
+      button.addEventListener("click", () => {
+        assistantInput.value = button.dataset.question;
+        assistantForm.requestSubmit();
+      });
+    });
+  </script>
+</body>
+</html>
